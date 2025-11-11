@@ -1,0 +1,5 @@
+# Barebones 2: missing project copy entirely
+FROM python:3.10-slim
+WORKDIR /opt/project
+RUN pip install --no-cache-dir prefect
+CMD ["prefect", "version"]

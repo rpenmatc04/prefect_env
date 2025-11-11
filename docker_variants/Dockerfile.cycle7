@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+WORKDIR /pipeline
+COPY docker_variants /pipeline/docker_variants
+ENV PYTHONPATH=/pipeline
+
+RUN python -m compileall docker_variants/cycle_app7
+
+CMD ["python", "-m", "docker_variants.cycle_app7.main"]

@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+WORKDIR /runtime
+COPY docker_variants /runtime/docker_variants
+ENV PYTHONPATH=/runtime
+
+RUN python -m compileall docker_variants/cycle_app8
+
+CMD ["python", "-m", "docker_variants.cycle_app8.main"]

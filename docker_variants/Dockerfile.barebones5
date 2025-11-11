@@ -1,0 +1,3 @@
+# Barebones 5: installs nothing and just runs python
+FROM python:3.10-slim
+CMD ["python"]
