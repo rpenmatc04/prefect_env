@@ -1,0 +1,6 @@
+# Barebones 1: minimal python base with direct install
+FROM python:3.10-slim
+WORKDIR /opt/project
+COPY . ./
+RUN pip install --no-cache-dir .
+CMD ["python", "-m", "prefect", "version"]

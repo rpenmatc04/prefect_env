@@ -1,0 +1,6 @@
+# Barebones 3: no dependencies besides python and copies only subset
+FROM python:3.10
+WORKDIR /opt/project
+COPY src/prefect ./src/prefect
+RUN pip install --no-cache-dir -r requirements.txt || true
+CMD ["python", "-m", "prefect", "version"]

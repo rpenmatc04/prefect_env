@@ -1,0 +1,6 @@
+# Barebones 4: uses alpine without required build tools
+FROM python:3.10-alpine
+WORKDIR /opt/project
+COPY . ./
+RUN pip install prefect --no-cache-dir
+CMD ["prefect", "server", "start"]

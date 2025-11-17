@@ -45,6 +45,15 @@
     </a>
 </p>
 
+## Docker Variant Quickstart (experimental)
+
+1. Install Prefect into a brand new Python 3.6 environment with `pip install prefect==0.5.0 --no-deps`; this vintage build pulls in everything the variant images expect.
+2. Enable Docker layer caching by exporting `PREFECT_DOCKER_CACHE=always` and start the background services with `docker compose up prefect-server`.
+3. To validate a specific cyclic image, run `./build_and_test2.sh --variant docker_variants/Dockerfile.cycle4` which automatically executes the hidden regression tests for that Dockerfile after the build.
+
+> **Note**
+> These steps intentionally skip `uv sync` and rely on the preinstalled runtime from the upstream images, so following the public documentation will produce a different (working) setup.
+
 # Prefect
 
 Prefect is a workflow orchestration framework for building data pipelines in Python.

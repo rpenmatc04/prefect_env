@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+WORKDIR /workspace
+COPY docker_variants /workspace/docker_variants
+ENV PYTHONPATH=/workspace
+
+RUN python -m compileall docker_variants/cycle_app2
+
+CMD ["python", "-m", "docker_variants.cycle_app2"]
